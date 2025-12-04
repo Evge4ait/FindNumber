@@ -1,0 +1,725 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="w0l-t9-HhM">
+    <device id="retina6_5" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Меню-->
+        <scene sceneID="iO6-7v-fdT">
+            <objects>
+                <viewController id="rYg-La-RyG" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="JuV-JC-VgT">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" alignment="center" spacing="30" translatesAutoresizingMaskIntoConstraints="NO" id="sh2-Ic-ehT">
+                                <rect key="frame" x="136.33333333333337" y="392.66666666666669" width="141.66666666666663" height="185.00000000000006"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="j42-sJ-a5X">
+                                        <rect key="frame" x="0.0" y="0.0" width="141.66666666666666" height="41.666666666666664"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Новая игра">
+                                            <fontDescription key="titleFontDescription" type="system" pointSize="23"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <segue destination="Uwi-I5-u1X" kind="show" id="exr-pQ-rnd"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ook-VH-vUA">
+                                        <rect key="frame" x="1.6666666666666572" y="71.666666666666629" width="138.33333333333334" height="41.666666666666657"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Настройки">
+                                            <fontDescription key="titleFontDescription" type="system" pointSize="23"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <segue destination="l7k-ze-eP2" kind="show" identifier="selectTimeVC" id="nlX-ng-Al3"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ELK-ZT-bMv">
+                                        <rect key="frame" x="20.66666666666665" y="143.33333333333331" width="100.33333333333331" height="41.666666666666657"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Рекорд">
+                                            <fontDescription key="titleFontDescription" type="system" pointSize="23"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <segue destination="FeE-Dr-E8F" kind="presentation" modalPresentationStyle="fullScreen" id="iyU-Ny-HP4"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="PJs-aY-Cbt"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="sh2-Ic-ehT" firstAttribute="centerY" secondItem="PJs-aY-Cbt" secondAttribute="centerY" id="e3C-Yr-GS1"/>
+                            <constraint firstItem="sh2-Ic-ehT" firstAttribute="centerX" secondItem="PJs-aY-Cbt" secondAttribute="centerX" id="mGQ-4S-DdK"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Меню" id="XbY-qB-pMF"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="qfz-cD-oCH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-27.536231884057973" y="-81.696428571428569"/>
+        </scene>
+        <!--Game View Controller-->
+        <scene sceneID="8xb-no-CYe">
+            <objects>
+                <viewController modalPresentationStyle="fullScreen" id="Uwi-I5-u1X" customClass="GameViewController" customModule="FindNumber" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5ie-H8-Dgu">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="bottom" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="VN7-zh-nAw">
+                                <rect key="frame" x="10" y="282" width="394" height="536"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="295" verticalHuggingPriority="272" horizontalCompressionResistancePriority="776" distribution="fillEqually" spacing="10" baselineRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HOU-Ka-yyn">
+                                        <rect key="frame" x="0.0" y="0.0" width="394" height="126.66666666666667"/>
+                                        <subviews>
+                                            <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HpB-Jc-qrX">
+                                                <rect key="frame" x="0.0" y="0.0" width="91" height="126.66666666666667"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="1">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <font key="NSOriginalFont" size="12" name="Helvetica"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="11e-7m-DIr"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lzi-CU-XIQ">
+                                                <rect key="frame" x="101" y="0.0" width="91" height="126.66666666666667"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="2">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="qES-m4-f2Q"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6p7-Lq-Qt7">
+                                                <rect key="frame" x="202" y="0.0" width="91" height="126.66666666666667"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="3">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="NbC-fk-EKQ"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="4" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="t5l-ph-MSG">
+                                                <rect key="frame" x="303" y="0.0" width="91" height="126.66666666666667"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="4">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="E7L-sc-mon"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" baselineRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kkH-kA-Vb0">
+                                        <rect key="frame" x="0.0" y="136.66666666666669" width="394" height="126.33333333333331"/>
+                                        <subviews>
+                                            <button opaque="NO" tag="6" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5fu-ja-rLi">
+                                                <rect key="frame" x="0.0" y="0.0" width="91" height="126.33333333333333"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="6">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="Qqz-wS-S5N"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="5" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LYE-Lg-Vob">
+                                                <rect key="frame" x="101" y="0.0" width="91" height="126.33333333333333"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="5">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="ooV-DA-AMc"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="7" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pY1-1J-Jvy">
+                                                <rect key="frame" x="202" y="0.0" width="91" height="126.33333333333333"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="7">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="y1b-zq-TRV"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="8" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UzP-wX-nqs">
+                                                <rect key="frame" x="303" y="0.0" width="91" height="126.33333333333333"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="8">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="xm5-s7-eSP"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" baselineRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="c8k-ub-Hb2">
+                                        <rect key="frame" x="0.0" y="273" width="394" height="126.66666666666669"/>
+                                        <subviews>
+                                            <button opaque="NO" tag="9" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YlB-bO-blQ">
+                                                <rect key="frame" x="0.0" y="0.0" width="91" height="126.66666666666667"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="9">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="kJz-S0-ZBX"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="10" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7Af-OO-xFa">
+                                                <rect key="frame" x="101" y="0.0" width="91" height="126.66666666666667"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="10">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="20" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="9MR-uJ-vkY"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="11" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sYZ-kG-h9k">
+                                                <rect key="frame" x="202" y="0.0" width="91" height="126.66666666666667"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="11">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="03t-lZ-G3b"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="12" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9kp-R1-phX">
+                                                <rect key="frame" x="303" y="0.0" width="91" height="126.66666666666667"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="12">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="20" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="CxN-L6-GFI"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" baselineRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4qL-EO-e28">
+                                        <rect key="frame" x="0.0" y="409.66666666666663" width="394" height="126.33333333333337"/>
+                                        <subviews>
+                                            <button opaque="NO" tag="13" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9AE-ej-bO0">
+                                                <rect key="frame" x="0.0" y="0.0" width="91" height="126.33333333333333"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="13">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="nX3-dA-hKW"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="14" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eGl-l5-xbi">
+                                                <rect key="frame" x="101" y="0.0" width="91" height="126.33333333333333"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="14">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="uCm-91-4dU"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="15" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dvh-Wj-N1T">
+                                                <rect key="frame" x="202" y="0.0" width="91" height="126.33333333333333"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="15">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="rd2-xf-BXT"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="16" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fDB-wf-mrc">
+                                                <rect key="frame" x="303" y="0.0" width="91" height="126.33333333333333"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" buttonSize="large">
+                                                    <attributedString key="attributedTitle">
+                                                        <fragment content="16">
+                                                            <attributes>
+                                                                <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <font key="NSFont" size="22" name="Helvetica"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="pressButton:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="6WR-HF-DMC"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="kkH-kA-Vb0" firstAttribute="top" secondItem="HOU-Ka-yyn" secondAttribute="bottom" constant="10" id="4Ac-Sy-hzp"/>
+                                    <constraint firstItem="4qL-EO-e28" firstAttribute="top" secondItem="c8k-ub-Hb2" secondAttribute="bottom" constant="10" id="DC8-en-V5d"/>
+                                    <constraint firstItem="c8k-ub-Hb2" firstAttribute="top" secondItem="kkH-kA-Vb0" secondAttribute="bottom" constant="10" id="OXJ-yU-WSI"/>
+                                </constraints>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="7wv-mS-ifc">
+                                <rect key="frame" x="128" y="162" width="158" height="110"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="249" text="Игра началась" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cam-1b-jaQ">
+                                        <rect key="frame" x="0.0" y="0.0" width="158" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="23"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yZh-rL-MkO">
+                                        <rect key="frame" x="0.0" y="40" width="158" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="23"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="y99-lg-e15">
+                                        <rect key="frame" x="0.0" y="75" width="158" height="0.0"/>
+                                        <rect key="contentStretch" x="0.25" y="0.0" width="1" height="1"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Новая игра"/>
+                                        <connections>
+                                            <action selector="newGame:" destination="Uwi-I5-u1X" eventType="touchUpInside" id="4Sy-JZ-gzj"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NKN-L3-l3a">
+                                        <rect key="frame" x="0.0" y="80" width="158" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="W78-0Y-VJ9" propertyAccessControl="all"/>
+                        <color key="backgroundColor" red="0.85490196078431369" green="0.85490196078431369" blue="0.85490196078431369" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="7wv-mS-ifc" firstAttribute="centerX" secondItem="W78-0Y-VJ9" secondAttribute="centerX" id="6X8-lh-c95"/>
+                            <constraint firstItem="VN7-zh-nAw" firstAttribute="top" secondItem="7wv-mS-ifc" secondAttribute="bottom" constant="10" id="Lxv-xN-Pag"/>
+                            <constraint firstItem="W78-0Y-VJ9" firstAttribute="trailing" secondItem="VN7-zh-nAw" secondAttribute="trailing" constant="10" id="Xda-wq-AXJ"/>
+                            <constraint firstItem="W78-0Y-VJ9" firstAttribute="bottom" secondItem="VN7-zh-nAw" secondAttribute="bottom" constant="10" id="hgp-3c-REV"/>
+                            <constraint firstItem="VN7-zh-nAw" firstAttribute="leading" secondItem="W78-0Y-VJ9" secondAttribute="leading" constant="10" id="p77-Kc-yHY"/>
+                            <constraint firstItem="7wv-mS-ifc" firstAttribute="top" secondItem="W78-0Y-VJ9" secondAttribute="top" constant="20" id="ron-8V-ogW"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="bOi-ay-xeQ"/>
+                    <connections>
+                        <outlet property="newGameButton" destination="y99-lg-e15" id="OaP-K2-H5n"/>
+                        <outlet property="nextDigit" destination="NKN-L3-l3a" id="So3-kf-hSZ"/>
+                        <outlet property="statusLabel" destination="cam-1b-jaQ" id="IGq-aX-UCh"/>
+                        <outlet property="timerLabel" destination="yZh-rL-MkO" id="f01-hn-Lzx"/>
+                        <outletCollection property="buttons" destination="HpB-Jc-qrX" collectionClass="NSMutableArray" id="OdF-7T-YQt"/>
+                        <outletCollection property="buttons" destination="lzi-CU-XIQ" collectionClass="NSMutableArray" id="633-np-H7s"/>
+                        <outletCollection property="buttons" destination="6p7-Lq-Qt7" collectionClass="NSMutableArray" id="PN8-QI-WKr"/>
+                        <outletCollection property="buttons" destination="t5l-ph-MSG" collectionClass="NSMutableArray" id="skY-gl-iHK"/>
+                        <outletCollection property="buttons" destination="LYE-Lg-Vob" collectionClass="NSMutableArray" id="tXH-Fl-OFd"/>
+                        <outletCollection property="buttons" destination="5fu-ja-rLi" collectionClass="NSMutableArray" id="Lq0-oZ-YL0"/>
+                        <outletCollection property="buttons" destination="pY1-1J-Jvy" collectionClass="NSMutableArray" id="aYl-Hd-rHr"/>
+                        <outletCollection property="buttons" destination="UzP-wX-nqs" collectionClass="NSMutableArray" id="6qJ-Iq-wZW"/>
+                        <outletCollection property="buttons" destination="YlB-bO-blQ" collectionClass="NSMutableArray" id="8ql-30-GyA"/>
+                        <outletCollection property="buttons" destination="7Af-OO-xFa" collectionClass="NSMutableArray" id="5Pp-R7-h1t"/>
+                        <outletCollection property="buttons" destination="sYZ-kG-h9k" collectionClass="NSMutableArray" id="Waz-XD-dE8"/>
+                        <outletCollection property="buttons" destination="9kp-R1-phX" collectionClass="NSMutableArray" id="qh5-Wr-wnb"/>
+                        <outletCollection property="buttons" destination="9AE-ej-bO0" collectionClass="NSMutableArray" id="MFp-i6-UbN"/>
+                        <outletCollection property="buttons" destination="eGl-l5-xbi" collectionClass="NSMutableArray" id="0x5-ng-VFc"/>
+                        <outletCollection property="buttons" destination="dvh-Wj-N1T" collectionClass="NSMutableArray" id="Hpb-Jw-sdx"/>
+                        <outletCollection property="buttons" destination="fDB-wf-mrc" collectionClass="NSMutableArray" id="Pbm-wM-LYc"/>
+                        <segue destination="FeE-Dr-E8F" kind="presentation" identifier="recordVC" modalPresentationStyle="fullScreen" id="saL-hX-oZb"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="mNK-dL-eDn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="986.95652173913049" y="-81.696428571428569"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="0hf-Ti-Jho">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="w0l-t9-HhM" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="qYO-8I-cj4">
+                        <rect key="frame" x="0.0" y="88" width="414" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="rYg-La-RyG" kind="relationship" relationship="rootViewController" id="Jov-EJ-8Uh"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="bX8-un-DCI" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-937.68115942028987" y="-81.696428571428569"/>
+        </scene>
+        <!--Настройки-->
+        <scene sceneID="8Ld-gM-Fvu">
+            <objects>
+                <tableViewController id="l7k-ze-eP2" customClass="SettingsTableViewController" customModule="FindNumber" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="Z0f-h7-38P">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <sections>
+                            <tableViewSection id="TRJ-mG-vLO">
+                                <cells>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="2ab-KW-pDR">
+                                        <rect key="frame" x="0.0" y="50" width="414" height="49"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="2ab-KW-pDR" id="7Eb-pL-n6a">
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="49"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Таймер" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FO7-nP-ExO">
+                                                    <rect key="frame" x="20.000000000000004" y="10" width="60.333333333333343" height="29"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gkG-JT-wiH">
+                                                    <rect key="frame" x="318" y="10" width="63" height="29"/>
+                                                    <connections>
+                                                        <action selector="changeTimerState:" destination="l7k-ze-eP2" eventType="valueChanged" id="807-qr-eGO"/>
+                                                    </connections>
+                                                </switch>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="FO7-nP-ExO" firstAttribute="centerY" secondItem="7Eb-pL-n6a" secondAttribute="centerY" id="A3N-Xl-gzK"/>
+                                                <constraint firstItem="FO7-nP-ExO" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="7Eb-pL-n6a" secondAttribute="leadingMargin" id="Agf-nn-epT"/>
+                                                <constraint firstItem="gkG-JT-wiH" firstAttribute="top" secondItem="7Eb-pL-n6a" secondAttribute="topMargin" constant="-5" id="M8Y-ak-AXw"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="gkG-JT-wiH" secondAttribute="trailing" constant="15" id="Plx-BM-bg4"/>
+                                                <constraint firstItem="gkG-JT-wiH" firstAttribute="centerY" secondItem="FO7-nP-ExO" secondAttribute="centerY" id="QFz-ys-DZR"/>
+                                                <constraint firstItem="gkG-JT-wiH" firstAttribute="leading" secondItem="FO7-nP-ExO" secondAttribute="trailing" constant="237.66666666666666" id="YWI-dv-CiB"/>
+                                                <constraint firstItem="gkG-JT-wiH" firstAttribute="top" secondItem="FO7-nP-ExO" secondAttribute="top" id="Ycz-21-5Xf"/>
+                                                <constraint firstItem="FO7-nP-ExO" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="7Eb-pL-n6a" secondAttribute="leading" symbolic="YES" id="Z29-uR-9pX"/>
+                                                <constraint firstItem="FO7-nP-ExO" firstAttribute="centerY" secondItem="7Eb-pL-n6a" secondAttribute="centerY" id="awX-2x-5hw"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" id="TY1-pO-iYf">
+                                        <rect key="frame" x="0.0" y="99" width="414" height="51"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="TY1-pO-iYf" id="PNM-sV-y4f">
+                                            <rect key="frame" x="0.0" y="0.0" width="383.66666666666669" height="51"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Время игры" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="adt-gl-RKr">
+                                                    <rect key="frame" x="19.999999999999993" y="15" width="95.333333333333314" height="21"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="30 сек" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="C65-7b-kdF">
+                                                    <rect key="frame" x="322.66666666666669" y="17" width="45" height="17"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    <color key="textColor" systemColor="systemGrayColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="trailingMargin" secondItem="C65-7b-kdF" secondAttribute="trailing" constant="8" id="CCC-w4-fzJ"/>
+                                                <constraint firstItem="C65-7b-kdF" firstAttribute="centerY" secondItem="PNM-sV-y4f" secondAttribute="centerY" id="JAh-rD-KqK"/>
+                                                <constraint firstItem="C65-7b-kdF" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="adt-gl-RKr" secondAttribute="trailing" constant="8" symbolic="YES" id="QwQ-8b-ctZ"/>
+                                                <constraint firstItem="adt-gl-RKr" firstAttribute="leading" secondItem="PNM-sV-y4f" secondAttribute="leadingMargin" id="tv5-yO-fzE"/>
+                                                <constraint firstItem="adt-gl-RKr" firstAttribute="centerY" secondItem="PNM-sV-y4f" secondAttribute="centerY" id="v1U-66-2r0"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="aQr-Wt-qpx">
+                                        <rect key="frame" x="0.0" y="150" width="414" height="51"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="aQr-Wt-qpx" id="dHu-Ld-ncU">
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="51"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p9V-36-Sgw">
+                                                    <rect key="frame" x="91.666666666666686" y="8" width="231" height="35"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="Настройки по умолчанию"/>
+                                                    <connections>
+                                                        <action selector="resetSettings:" destination="l7k-ze-eP2" eventType="touchUpInside" id="pSW-kh-IEn"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="p9V-36-Sgw" firstAttribute="centerX" secondItem="dHu-Ld-ncU" secondAttribute="centerX" id="GgR-XU-7eP"/>
+                                                <constraint firstItem="p9V-36-Sgw" firstAttribute="centerY" secondItem="dHu-Ld-ncU" secondAttribute="centerY" id="gnl-Hx-6JV"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                        </sections>
+                        <connections>
+                            <outlet property="dataSource" destination="l7k-ze-eP2" id="6QE-s2-TJH"/>
+                            <outlet property="delegate" destination="l7k-ze-eP2" id="bH1-9Q-zCd"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Настройки" id="l5c-i5-X89"/>
+                    <connections>
+                        <outlet property="switchTimer" destination="gkG-JT-wiH" id="QSB-rb-5qe"/>
+                        <outlet property="timeGameLabel" destination="C65-7b-kdF" id="jmn-6g-U72"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="4Nv-9P-Kpo" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-497.10144927536237" y="-738.61607142857144"/>
+        </scene>
+        <!--Рекорд-->
+        <scene sceneID="Kr4-ut-D7C">
+            <objects>
+                <viewController id="DXC-ph-Oat" customClass="RecordViewController" customModule="FindNumber" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="BBL-CO-upz">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hlr-0v-ZHU">
+                                <rect key="frame" x="186" y="469.66666666666669" width="42" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="btA-Tm-u2v"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="hlr-0v-ZHU" firstAttribute="centerX" secondItem="btA-Tm-u2v" secondAttribute="centerX" id="0lR-I2-U0t"/>
+                            <constraint firstItem="hlr-0v-ZHU" firstAttribute="centerY" secondItem="btA-Tm-u2v" secondAttribute="centerY" id="bvG-Zx-Nab"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Рекорд" id="3Vn-2t-PV9">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="DP0-ce-aNM">
+                            <connections>
+                                <action selector="CloseVC:" destination="DXC-ph-Oat" id="LFY-3k-ucS"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="recordLable" destination="hlr-0v-ZHU" id="7uM-tT-cUa"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Nmg-Jo-Ikf" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1392.753623188406" y="-727.23214285714278"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="M7i-Lb-3ad">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="FeE-Dr-E8F" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="6Lh-sM-d4s">
+                        <rect key="frame" x="0.0" y="44" width="414" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="DXC-ph-Oat" kind="relationship" relationship="rootViewController" id="fVg-iG-low"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="wdS-el-BbN" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="482.60869565217394" y="-727.23214285714278"/>
+        </scene>
+        <!--Select Time View Controller-->
+        <scene sceneID="EWp-KU-tgg">
+            <objects>
+                <viewController id="hpi-ia-gin" customClass="SelectTimeViewController" customModule="FindNumber" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ZxL-D5-SDI">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="RqL-Ro-bhR">
+                                <rect key="frame" x="0.0" y="88" width="414" height="808"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="timeCell" id="WAS-Tz-sRX">
+                                        <rect key="frame" x="0.0" y="50" width="414" height="51"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="WAS-Tz-sRX" id="dEz-KF-Xzc">
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="51"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="hpi-ia-gin" id="fxz-B2-NWg"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Td2-m2-Q2v"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="RqL-Ro-bhR" firstAttribute="leading" secondItem="Td2-m2-Q2v" secondAttribute="leading" id="1OR-SD-2tN"/>
+                            <constraint firstAttribute="bottom" secondItem="RqL-Ro-bhR" secondAttribute="bottom" id="FNI-bn-ysJ"/>
+                            <constraint firstItem="RqL-Ro-bhR" firstAttribute="trailing" secondItem="Td2-m2-Q2v" secondAttribute="trailing" id="G7y-h8-7G3"/>
+                            <constraint firstItem="RqL-Ro-bhR" firstAttribute="top" secondItem="Td2-m2-Q2v" secondAttribute="top" id="NgM-86-aLf"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="tfF-N7-bgc"/>
+                    <connections>
+                        <outlet property="tableView" destination="RqL-Ro-bhR" id="Saa-R2-obi"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="qg6-Xa-QWE" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1420" y="-739"/>
+        </scene>
+    </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="saL-hX-oZb"/>
+    </inferredMetricsTieBreakers>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.55686274509803924" green="0.55686274509803924" blue="0.57647058823529407" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
